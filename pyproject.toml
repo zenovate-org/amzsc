@@ -1,0 +1,31 @@
+[project]
+name = "amzsc"
+version = "0.1.0"
+description = "Amazon product description scraper"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "bs4>=0.0.2",
+    "fake-useragent>=2.2.0",
+    "requests>=2.32.5",
+    "selenium>=4.35.0",
+]
+
+[dependency-groups]
+dev = [
+    "isort>=6.0.1",
+    "pre-commit>=4.3.0",
+    "pytest>=8.4.1",
+    "pytest-cov>=6.2.1",
+    "ruff>=0.12.10",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[build-system]
+requires = ["setuptools>=61.0", "setuptools_scm"]
+build-backend = "setuptools.build_meta"
+
+[tool.pytest.ini_options]
+addopts = "--maxfail=1 --cov=testing_demo"
