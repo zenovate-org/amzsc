@@ -34,7 +34,7 @@ jobs:
 
       - name: Install dependencies
         run: |
-          uv sync --group test
+          uv sync
           uv run python -c "import amzsc"
 
       - name: Unit testing
