@@ -1,7 +1,4 @@
-from typing import Optional
-
-
-def get_zone(marketplace: Optional[str] = None) -> str:
+def get_zone(marketplace: str | None = None) -> str:
     if marketplace is None:
         marketplace = "de"
     zone = {

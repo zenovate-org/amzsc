@@ -1,7 +1,7 @@
 import logging
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from typing import Dict, List, Literal, Optional
+from typing import Literal
 
 from fake_useragent import UserAgent
 
@@ -15,7 +15,7 @@ logger = logging.getLogger(__name__)
 logger.setLevel(logging.DEBUG)
 
 
-def scrape_one(client: AmazonDriver, marketplace: str, asin: str) -> Dict[str, str]:
+def scrape_one(client: AmazonDriver, marketplace: str, asin: str) -> dict[str, str]:
     data = {"asin": asin, "marketplace": marketplace}
     zone = get_zone(marketplace)
     url = f"https://www.amazon.{zone}/dp/{asin}"
@@ -37,18 +37,18 @@ def scrape_one(client: AmazonDriver, marketplace: str, asin: str) -> Dict[str, s
 
 
 def scrape_all(
-    marketplaces: List[str],
-    asins: List[str],
+    marketplaces: list[str],
+    asins: list[str],
     thread_id: int,
     thread_count: int = 10,
-    proxy_key: Optional[str] = None,
+    proxy_key: str | None = None,
     headless: bool = True,
     is_remote: bool = False,
-    remote_url: Optional[str] = None,
-    jsonl_output_path: Optional[Path] = None,
-) -> List[Dict[str, str]]:
+    remote_url: str | None = None,
+    jsonl_output_path: Path | None = None,
+) -> list[dict[str, str]]:
     client = None
-    data: List[Dict[str, str]] = []
+    data: list[dict[str, str]] = []
     try:
         proxy = get_proxy(proxy_key) if proxy_key else None
         position = ChromeDriverConfig.get_driver_position(thread_id, thread_count)
@@ -85,31 +85,31 @@ def scrape_all(
 class AmazonScraper:
     def __init__(
         self,
-        proxy_key: Optional[str] = None,
+        proxy_key: str | None = None,
         headless: bool = True,
         is_remote: bool = False,
-        remote_url: Optional[str] = None,
+        remote_url: str | None = None,
         batch_size: int = 10,
         thread_count: int = 10,
-        jsonl_output_path: Optional[Path] = None,
+        jsonl_output_path: Path | None = None,
     ) -> None:
         """
         Initialize the AmazonScraper.
 
         Args:
-            proxy_key: If parsed, use proxy to prevent Amazon from block the host computer.
-                WWProxy API key. Defaults to None.
+            proxy_key: If parsed, use proxy to prevent Amazon from block the host
+                computer. WWProxy API key. Defaults to None.
             headless: If set to `True`, run the Selenium instances in headless mode.
                 Defaults to True.
             is_remote: If set to `True`, use Selenium Grid for the instances.
                 Defaults to False.
-            remote_url: Selenium Grid remote URL. Required `is_remote` = True to activate.
-                Defaults to None.
-            batch_size: The number of URLs to be processed in one instance before quiting it.
-                Defaults to 10.
+            remote_url: Selenium Grid remote URL. Required `is_remote` = True to
+                activate. Defaults to None.
+            batch_size: The number of URLs to be processed in one instance before
+                quitting it. Defaults to 10.
             thread_count: The number of threads to use in the process. Defaults to 10.
-            jsonl_output_path: If parsed, append results in JSONL type in the parsed path.
-                Defaults to None.
+                jsonl_output_path: If parsed, append results in JSONL type in the parsed
+                path. Defaults to None.
 
         Raises:
             ValueError: If `thread_count` is not a positive integer.
@@ -132,21 +132,21 @@ class AmazonScraper:
         )
 
     @property
-    def proxy_key(self) -> Optional[str]:
+    def proxy_key(self) -> str | None:
         return self.__proxy_key
 
     def scrape(
         self,
-        asins: List[str],
-        marketplaces: Optional[List[str]] = None,
-        marketplace: Optional[Literal["US", "UK", "DE", "FR", "ES", "IT"]] = None,
-    ) -> List[Dict[str, str]]:
+        asins: list[str],
+        marketplaces: list[str] | None = None,
+        marketplace: Literal["US", "UK", "DE", "FR", "ES", "IT"] | None = None,
+    ) -> list[dict[str, str]]:
         """
         Scrape product data from Amazon for a list of ASINs.
 
         Args:
             asins: An array of ASINs to scrape.
-            marketplaces: Corresponding array of marketplaces to ASINs. Defaults to None.
+            marketplaces: Corresponding array of marketplaces to ASINs. Defaults to None
                 Has to be the same length as `asins`.
             marketplace: Marketplace for all ASINs. Defaults to None.
                 If `marketplaces` is not set, `marketplace` must be set.
@@ -185,7 +185,7 @@ class AmazonScraper:
                 )
                 for i, chunk in enumerate(chunks)
             ]
-            results: List[Dict[str, str]] = []
+            results: list[dict[str, str]] = []
             for future in futures:
                 results.extend(future.result())
 

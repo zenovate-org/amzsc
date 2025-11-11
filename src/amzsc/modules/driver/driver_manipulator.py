@@ -1,4 +1,4 @@
-from typing import Callable, Tuple, Union
+from typing import Callable
 
 from selenium.webdriver.remote.webdriver import WebDriver
 from selenium.webdriver.remote.webelement import WebElement
@@ -6,9 +6,7 @@ from selenium.webdriver.support.ui import WebDriverWait
 
 from amzsc.utils import CustomTypes
 
-CONDITION_TYPE = Callable[
-    [Tuple[str, str]], Callable[[WebDriver], Union[WebElement, bool]]
-]
+CONDITION_TYPE = Callable[[tuple[str, str]], Callable[[WebDriver], WebElement | bool]]
 
 
 class ChromeManipulator:

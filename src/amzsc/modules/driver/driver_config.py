@@ -1,5 +1,3 @@
-from typing import Optional
-
 from selenium.webdriver import Chrome, ChromeOptions, Remote
 
 from amzsc.utils import Constants
@@ -50,11 +48,7 @@ class ChromeDriverConfig:
         return driver
 
     @staticmethod
-    def get_remote_driver(
-        options: ChromeOptions, remote_url: Optional[str] = None
-    ) -> Remote:
-        if remote_url is None:
-            remote_url = "http://selenium-hub:4444/wd/hub"
+    def get_remote_driver(options: ChromeOptions, remote_url: str) -> Remote:
         driver = Remote(options=options, command_executor=remote_url)
         return driver
 
