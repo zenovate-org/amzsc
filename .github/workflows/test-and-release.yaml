@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python-version: ['3.9', '3.10', '3.11', '3.12', '3.13']
+        python-version: ['3.10', '3.11', '3.12', '3.13', '3.14']
 
     steps:
     - uses: actions/checkout@v4
@@ -23,9 +23,9 @@ jobs:
         fetch-depth: 0
 
     - name: Install uv
-      uses: astral-sh/setup-uv@v4
+      uses: astral-sh/setup-uv@v6
       with:
-        version: latest
+        enable-cache: true
 
     - name: Set up Python ${{ matrix.python-version }}
       uses: actions/setup-python@v5
@@ -34,12 +34,12 @@ jobs:
 
     - name: Install dependencies
       run: |
-        uv sync
+        uv sync --locked --all-extras --dev
         uv run python -c "import amzsc"
 
     - name: Unit testing
       run: |
-        uv run pytest -v --cov amzsc --cov-report xml
+        uv run pytest
 
     - uses: codecov/codecov-action@v5
       if: matrix.python-version == '3.13'

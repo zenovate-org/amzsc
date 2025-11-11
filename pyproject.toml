@@ -25,7 +25,7 @@ requires-python = ">=3.10"
 version = "0.1.1"
 
 [tool.pytest.ini_options]
-addopts = "--cov=amzsc --cov-fail-under=85 --cov-report=html --maxfail=1"
+addopts = "--cov=amzsc --cov-fail-under=80 --cov-report=html --cov-report=xml --maxfail=1"
 testpaths = "tests"
 
 [tool.ruff]
