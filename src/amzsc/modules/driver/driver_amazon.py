@@ -1,5 +1,3 @@
-from typing import Dict
-
 from selenium.webdriver.common.by import By
 
 from amzsc.handlers import safe_method
@@ -12,7 +10,7 @@ class AmazonDriver(ChromeManipulator):
         super().__init__(driver)
 
     @safe_method
-    def get_product_overview(self) -> Dict[str, str]:
+    def get_product_overview(self) -> dict[str, str]:
         data = {}
         parent_div = self.driver.find_element(By.ID, Constants.PRODUCT_OVERVIEW)
         child_divs = parent_div.find_elements(By.XPATH, "./div")
@@ -24,7 +22,7 @@ class AmazonDriver(ChromeManipulator):
         return data
 
     @safe_method
-    def get_product_specs(self) -> Dict[str, str]:
+    def get_product_specs(self) -> dict[str, str]:
         data = {}
         data_table = self.driver.find_element(By.ID, Constants.PRODUCT_SPECS)
         self.driver.execute_script(Constants.PRODUCT_SPECS_SCRIPT, data_table)
@@ -38,7 +36,7 @@ class AmazonDriver(ChromeManipulator):
         return data
 
     @safe_method
-    def get_product_micro(self) -> Dict[str, str]:
+    def get_product_micro(self) -> dict[str, str]:
         data = {}
         data_table = self.driver.find_element(By.CSS_SELECTOR, Constants.PRODUCT_MICRO)
         rows = data_table.find_elements(By.TAG_NAME, "tr")

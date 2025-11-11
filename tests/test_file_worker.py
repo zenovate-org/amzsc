@@ -11,7 +11,7 @@ def test_write_to_json() -> None:
 
     try:
         write_to_json(file_path, data)
-        with open(file_path, "r") as f:
+        with open(file_path) as f:
             content = f.read().strip()
             assert_msg = "JSON content does not match expected output"
             assert content == '{"key": "value"}', assert_msg

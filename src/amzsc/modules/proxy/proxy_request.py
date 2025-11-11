@@ -1,5 +1,3 @@
-from typing import Dict, Optional
-
 import requests
 
 from amzsc.handlers import safe_method
@@ -16,14 +14,14 @@ class ProxyRequest:
     def api_key(self) -> str:
         return self.__api_key
 
-    def request(self, url: str) -> Dict:
+    def request(self, url: str) -> dict:
         params = {"access_token": self.api_key, "location": "", "provider": ""}
         response = requests.get(url, params=params)
         response.raise_for_status()
         return response.json()
 
     @safe_method
-    def get_new_proxy(self) -> Optional[str]:
+    def get_new_proxy(self) -> str | None:
         data = self.request(Constants.GET_NEW_ENDPOINT)
         if data is None:
             return None
@@ -32,14 +30,14 @@ class ProxyRequest:
         return data["data"]["proxy"]
 
     @safe_method
-    def get_current_proxy(self) -> Optional[str]:
+    def get_current_proxy(self) -> str | None:
         data = self.request(Constants.GET_CURRENT_ENDPOINT)
         if data is None:
             return None
         return data["data"]["proxy"]
 
     @staticmethod
-    def is_proxy_live(proxy: Optional[str] = None) -> bool:
+    def is_proxy_live(proxy: str | None = None) -> bool:
         if proxy is None:
             return False
 

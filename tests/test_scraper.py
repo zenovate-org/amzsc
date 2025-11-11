@@ -1,5 +1,4 @@
 from pathlib import Path
-from typing import List
 
 from amzsc import AmazonScraper
 
@@ -18,7 +17,7 @@ def test_amazon_scraper() -> None:
     assert scraper.jsonl_output_path, "JSONL output path should be set"
 
     results = scraper.scrape(asins=["B07WC4TDJJ"], marketplace="US")
-    assert isinstance(results, List), "Search results should be a list"
+    assert isinstance(results, list), "Search results should be a list"
 
 
 # def test_amazon_scraper_with_proxy() -> None:

@@ -1,11 +1,9 @@
-from typing import Optional
-
 from amzsc.handlers import safe_method
 from amzsc.modules.proxy.proxy_request import ProxyRequest
 
 
 @safe_method
-def get_proxy(api_key: str) -> Optional[str]:
+def get_proxy(api_key: str) -> str | None:
     """
     Get a new proxy from the ProxyRequest module.
     If no new proxy is available, it returns the current proxy.
